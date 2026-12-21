@@ -41,4 +41,18 @@ public class RuleSet {
         rules.add(new FirewallRule("", "", 0, "DENY"));                          // 5
         return new RuleSet(rules);
     }
+
+    public static void main(String[] args) {
+        RuleSet acme = buildAcmeRuleSet();
+
+        printFlow(acme, "Flow 1 (staff)",      "10.0.0.25",     "192.168.1.5",  443);
+        printFlow(acme, "Flow 2 (contractor)", "10.0.0.50",     "192.168.1.5",  443);
+        printFlow(acme, "Flow 3 (internet)",   "198.51.100.77", "192.168.1.10", 23);
+        printFlow(acme, "Flow 4 (vendor)",     "203.0.113.45",  "192.168.1.5",  8443);
+    }
+
+    private static void printFlow(RuleSet ruleSet, String label, String source, String destination, int port) {
+        String flow = source + " -> " + destination + ":" + port;
+        System.out.printf("%-20s %-32s = %s%n", label, flow, ruleSet.decide(source, destination, port));
+    }
 }
